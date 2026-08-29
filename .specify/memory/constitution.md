@@ -64,6 +64,8 @@ justification in project artifacts. AI context MUST follow progressive disclosur
 sources relevant to the current task. Process rigor MUST be proportional to change risk, complexity,
 impact, and ambiguity.
 
+A feature MUST NOT be considered complete solely because implementation tasks are finished. Applicable tests, lint, build, acceptance criteria, contracts, migrations, and Constitution compliance MUST be validated before completion.
+
 ## Governance
 
 This Constitution supersedes conflicting engineering guidance. Any amendment MUST document its
