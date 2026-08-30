@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #292524;
+  background: #fff9f5;
+  font-family: Manrope, ui-sans-serif, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button:focus-visible {
+  outline: 3px solid #f2a33a;
+  outline-offset: 3px;
+}
+
+.foundation-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+.foundation-page h1 {
+  margin: 0;
+  color: #e85d3f;
+  font-size: 2rem;
+}
+.foundation-page > p {
+  color: #78716c;
+}
+.integration-status {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.integration-status button {
+  grid-column: 2;
+  justify-self: start;
+}
+.integration-status h2,
+.integration-status p {
+  margin: 0;
+}
+.integration-status p {
+  color: #78716c;
+}
+.status-icon,
+.status-success {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.status-success {
+  color: #347a4d;
+}
+
+@media (min-width: 640px) {
+  .foundation-page {
+    padding: 4rem 2rem;
+  }
+  .foundation-page h1 {
+    font-size: 2.5rem;
+  }
+}

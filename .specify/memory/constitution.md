@@ -12,6 +12,7 @@ Sync Impact Report
 ## Core Principles
 
 ### I. Simple Product, Sophisticated Engineering
+
 Implementations MUST favor simplicity, clarity, and incremental evolution. Teams MUST NOT add
 premature abstractions, speculative structures, or overengineering for hypothetical future needs.
 Every new dependency, architectural change, observability capability, infrastructure component, or
@@ -19,12 +20,14 @@ abstraction MUST have a concrete, recorded need and proportional justification. 
 evolution means preserving clear options, not implementing them in advance.
 
 ### II. Type-Safe, Bounded Responsibilities
+
 TypeScript is the primary implementation language. Code MUST be readable, use meaningful types,
 and assign clear responsibilities to each module. `pirafood-contracts` MUST contain only contracts
 genuinely shared across applications; it MUST NOT become a channel for unnecessary implementation
 sharing. This keeps ownership explicit while allowing contracts to evolve independently.
 
 ### III. Server Authority and Tenant Isolation
+
 The backend is the final authority for critical business rules, authorization, operation integrity,
 and data access. Authentication and authorization MUST be implemented and reviewed as distinct
 responsibilities. Data and resources belonging to one establishment MUST NOT be read or modified
@@ -32,6 +35,7 @@ by another establishment unless explicit authorization permits it. These control
 integrity and isolation of every tenant regardless of frontend behavior.
 
 ### IV. Secure, Explicit, Durable Boundaries
+
 Security MUST be considered from data modeling through implementation. PostgreSQL and Prisma are
 the persistence foundation; schema changes MUST use versioned migrations that preserve data
 integrity. REST APIs MUST expose explicit contracts, validate input, return appropriate HTTP status
@@ -39,6 +43,7 @@ codes, and provide OpenAPI/Swagger documentation when applicable. Explicit bound
 security, compatibility, and failure behavior reviewable.
 
 ### V. Accessible Interface and Meaningful Confidence
+
 The frontend MUST be mobile-first, responsive, accessible, and consistent. UI implementations MUST
 consult and respect `docs/design-system/foundation.md`, using its semantic tokens, patterns, and
 existing components before creating styles or abstractions. Tailwind CSS and shadcn/ui are the UI

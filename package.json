@@ -1,0 +1,33 @@
+{
+  "name": "pirafood",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "pirafood-contracts",
+    "pirafood-api",
+    "pirafood-web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w @pirafood/api\" \"npm run dev -w @pirafood/web\"",
+    "dev:db": "docker compose up -d postgres",
+    "dev:api": "npm run dev -w @pirafood/api",
+    "dev:web": "npm run dev -w @pirafood/web",
+    "lint": "npm run lint -w @pirafood/contracts && npm run lint -w @pirafood/api && npm run lint -w @pirafood/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run build -w @pirafood/contracts && npm run build -w @pirafood/api && npm run build -w @pirafood/web",
+    "test": "npm run test -w @pirafood/contracts && npm run test -w @pirafood/api && npm run test -w @pirafood/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/jest": "^30.0.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "ts-jest": "^29.4.1",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.42.0"
+  }
+}

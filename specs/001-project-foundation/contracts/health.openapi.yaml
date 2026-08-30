@@ -1,0 +1,60 @@
+openapi: 3.1.0
+info:
+  title: PiraFood Foundation API
+  version: 0.1.0
+  description: Contrato de disponibilidade da fundacao tecnica. Nao expoe funcionalidade de negocio.
+paths:
+  /health:
+    get:
+      summary: Verifica disponibilidade da API e da persistencia
+      operationId: getHealth
+      responses:
+        '200':
+          description: API operacional e persistencia acessivel.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntegrationStatus'
+              example:
+                status: healthy
+                checkedAt: '2026-08-30T12:00:00.000Z'
+                checks:
+                  database: connected
+        '503':
+          description: API operacional, mas a persistencia nao esta acessivel.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntegrationStatus'
+              example:
+                status: database_unavailable
+                checkedAt: '2026-08-30T12:00:00.000Z'
+                checks:
+                  database: unavailable
+components:
+  schemas:
+    IntegrationStatus:
+      type: object
+      required:
+        - status
+        - checkedAt
+        - checks
+      properties:
+        status:
+          type: string
+          enum:
+            - healthy
+            - database_unavailable
+        checkedAt:
+          type: string
+          format: date-time
+        checks:
+          type: object
+          required:
+            - database
+          properties:
+            database:
+              type: string
+              enum:
+                - connected
+                - unavailable
