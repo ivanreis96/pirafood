@@ -80,6 +80,17 @@ Expected result: os cenarios 1 a 3 respondem `403` conforme [contracts/auth.open
 
 Expected result: a API recusa iniciar e encerra com um erro claro indicando que `AUTH_JWT_SECRET` nao atende ao requisito minimo, no mesmo padrao ja usado para `DATABASE_URL`/`API_PORT`.
 
+### Acessibilidade por teclado em `/register` e `/login`
+
+1. Acesse `/register` e navegue pela tela usando somente `Tab`/`Shift+Tab` (sem usar o mouse).
+2. Confirme que todos os controles interativos do formulario (campos e botao de envio) sao alcancaveis nessa navegacao.
+3. Confirme que o elemento atualmente focado possui indicacao visual perceptivel de foco a cada etapa.
+4. Preencha e envie o formulario de cadastro usando somente o teclado.
+5. Repita os passos 1 a 4 em `/login`.
+6. Provoque uma falha de validacao (ex. e-mail invalido) em qualquer um dos formularios e confirme que a mensagem de erro e compreensivel sem depender apenas de cor para ser percebida.
+
+Expected result: em ambas as telas, cadastro e login sao completamente operaveis sem mouse, o foco visivel acompanha a navegacao por teclado em uma ordem utilizavel, e o feedback de validacao/erro permanece compreensivel sem depender apenas de cor (SC-009, FR-012).
+
 ### Quality Gate
 
 1. Execute `npm run lint`, `npm run format:check`, `npm run build` e `npm run test` na raiz.

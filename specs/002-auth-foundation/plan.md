@@ -116,11 +116,10 @@ pirafood-api/
         ├── origin-guard.ts           # Valida Origin/Referer contra WEB_ORIGIN nas rotas POST de auth
         ├── jwt-cookie.strategy.ts    # Estrategia Passport que le o cookie de sessao
         ├── jwt-auth.guard.ts         # Guard aplicado as rotas protegidas
-        ├── auth.controller.spec.ts
-        ├── auth.service.spec.ts
+        ├── auth.controller.spec.ts   # Unit, com AuthService mockado (mesmo padrao de health.controller.spec.ts)
         ├── password.service.spec.ts
         ├── origin-guard.spec.ts
-        ├── auth.integration.spec.ts  # supertest contra Postgres local
+        ├── auth.integration.spec.ts  # supertest contra Postgres local; cobre a orquestracao real do AuthService
         └── auth.openapi.spec.ts      # Mesmo padrao de health.openapi.spec.ts
 
 pirafood-web/
