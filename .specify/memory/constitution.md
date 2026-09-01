@@ -1,9 +1,14 @@
 <!--
 Sync Impact Report
-- Version change: scaffold -> 1.0.0
-- Modified principles: none; inaugural Constitution replaces the unresolved scaffold.
-- Added sections: Technical Constraints; Delivery and AI-Assisted Development; Governance.
+
+- Version change: 1.0.0 -> 1.0.1
+- Modified principles:
+  - V. Accessible Interface and Meaningful Confidence:
+    referenced the authoritative frontend engineering conventions.
+- Added sections: none.
 - Removed sections: none.
+- Added references:
+  - docs/engineering/frontend-conventions.md
 - Follow-up TODOs: none.
 -->
 
@@ -46,9 +51,15 @@ security, compatibility, and failure behavior reviewable.
 
 The frontend MUST be mobile-first, responsive, accessible, and consistent. UI implementations MUST
 consult and respect `docs/design-system/foundation.md`, using its semantic tokens, patterns, and
-existing components before creating styles or abstractions. Tailwind CSS and shadcn/ui are the UI
-foundation. Accessibility is an engineering requirement. Tests MUST prioritize confidence in
-relevant behavior and risks over artificial coverage targets.
+existing components before creating styles or abstractions.
+
+Frontend implementation MUST follow the engineering conventions documented in
+`docs/engineering/frontend-conventions.md`. These conventions define the established organization
+and implementation patterns for frontend code and MUST be evolved incrementally as concrete needs
+emerge.
+
+Tailwind CSS and shadcn/ui are the UI foundation. Accessibility is an engineering requirement.
+Tests MUST prioritize confidence in relevant behavior and risks over artificial coverage targets.
 
 ## Technical Constraints
 
