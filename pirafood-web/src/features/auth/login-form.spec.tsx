@@ -20,7 +20,7 @@ function renderForm(onSuccess?: (user: unknown) => void) {
 describe('LoginForm', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('shows field validation errors for empty required fields', async () => {
@@ -34,7 +34,7 @@ describe('LoginForm', () => {
 
   it('shows a loading state while submitting', async () => {
     let resolveFetch: (value: Response) => void = () => undefined;
-    global.fetch = jest.fn().mockImplementation(
+    globalThis.fetch = jest.fn().mockImplementation(
       () =>
         new Promise<Response>((resolve) => {
           resolveFetch = resolve;
@@ -53,7 +53,7 @@ describe('LoginForm', () => {
   });
 
   it('shows the same generic failure message regardless of cause (nonexistent email or wrong password)', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(response({ message: 'Invalid email or password.' }, 401));
     const user = userEvent.setup();
@@ -72,7 +72,7 @@ describe('LoginForm', () => {
 
   it('calls onSuccess with the authenticated user on success', async () => {
     const user = { id: '1', name: 'Ana', email: 'ana@example.com' };
-    global.fetch = jest.fn().mockResolvedValue(response(user, 200));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(user, 200));
     const onSuccess = jest.fn();
     const userEventInstance = userEvent.setup();
     renderForm(onSuccess);
@@ -85,7 +85,7 @@ describe('LoginForm', () => {
   });
 
   it('is fully operable via keyboard alone (SC-009): tab order, visible focus, and submission', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(response({ id: '1', name: 'Ana', email: 'ana@example.com' }, 200));
     const user = userEvent.setup();
@@ -103,6 +103,6 @@ describe('LoginForm', () => {
     expect(screen.getByRole('button', { name: 'Entrar' })).toHaveFocus();
     await user.keyboard('{Enter}');
 
-    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
   });
 });
