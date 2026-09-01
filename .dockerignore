@@ -1,6 +1,10 @@
 node_modules/
 dist/
+build/
 coverage/
 .git/
+Dockerfile*
+.dockerignore
 .env*
 *.log
+*.log*

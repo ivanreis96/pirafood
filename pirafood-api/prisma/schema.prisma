@@ -13,4 +13,27 @@ model User {
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
+
+  establishmentLinks EstablishmentAdministrator[]
+}
+
+model Establishment {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  administrators EstablishmentAdministrator[]
+}
+
+model EstablishmentAdministrator {
+  id              String   @id @default(uuid())
+  userId          String
+  establishmentId String
+  createdAt       DateTime @default(now())
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, establishmentId])
+  @@index([establishmentId])
 }

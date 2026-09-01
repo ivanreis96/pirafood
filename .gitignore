@@ -1,8 +1,10 @@
 node_modules/
 dist/
+build/
 coverage/
 .vite/
 *.log
+.env*
 .env
 .env.local
 .env.*.local
@@ -10,3 +12,7 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
