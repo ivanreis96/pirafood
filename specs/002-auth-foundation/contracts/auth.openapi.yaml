@@ -1,0 +1,187 @@
+openapi: 3.1.0
+info:
+  title: PiraFood Auth API
+  version: 0.1.0
+  description: >
+    Contrato de autenticacao da fundacao do PiraFood. Expoe apenas cadastro, login, logout e
+    obtencao dos dados basicos do Usuario autenticado. Nao expoe perfis de cliente,
+    estabelecimento ou qualquer funcionalidade de negocio.
+paths:
+  /auth/register:
+    post:
+      summary: Cria uma nova conta de Usuario
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Conta criada com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthenticatedUser'
+        '400':
+          description: Dados invalidos (ex. e-mail com formato invalido, senha abaixo do minimo, campo obrigatorio ausente).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: E-mail ja cadastrado (considerando normalizacao de caixa).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: >-
+            Requisicao rejeitada por validacao de Origin/Referer (mitigacao de CSRF em profundidade,
+            fail-closed): ocorre quando Origin/Referer presente nao corresponde a WEB_ORIGIN, ou
+            quando ambos os cabecalhos estao ausentes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/login:
+    post:
+      summary: Autentica um Usuario existente e emite o cookie de sessao
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Credenciais validas. O cookie de sessao e emitido na resposta.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthenticatedUser'
+        '401':
+          description: Credenciais invalidas. Mensagem generica identica para e-mail inexistente ou senha incorreta.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: >-
+            Requisicao rejeitada por validacao de Origin/Referer (mitigacao de CSRF em profundidade,
+            fail-closed): ocorre quando Origin/Referer presente nao corresponde a WEB_ORIGIN, ou
+            quando ambos os cabecalhos estao ausentes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/logout:
+    post:
+      summary: Encerra a sessao autenticada atual
+      operationId: logoutUser
+      security:
+        - sessionCookie: []
+      responses:
+        '204':
+          description: Sessao encerrada; o cookie de sessao e removido na resposta.
+        '401':
+          description: Nenhuma sessao autenticada valida para encerrar.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: >-
+            Requisicao rejeitada por validacao de Origin/Referer (mitigacao de CSRF em profundidade,
+            fail-closed): ocorre quando Origin/Referer presente nao corresponde a WEB_ORIGIN, ou
+            quando ambos os cabecalhos estao ausentes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/me:
+    get:
+      summary: Retorna os dados basicos do Usuario autenticado (area protegida minima)
+      operationId: getCurrentUser
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthenticatedUser'
+        '401':
+          description: Ausencia de sessao autenticada valida (sem cookie, cookie invalido ou expirado).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: pirafood_session
+  schemas:
+    AuthenticatedUser:
+      type: object
+      description: >
+        Representacao publica minima do Usuario autenticado. Nunca inclui `password` ou
+        qualquer forma de hash de senha.
+      required:
+        - id
+        - name
+        - email
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+    RegisterRequest:
+      type: object
+      required:
+        - name
+        - email
+        - password
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+          description: >
+            Dado de entrada transitorio. Usado pela API apenas para gerar o hash da senha;
+            nunca persistido em texto puro e nunca devolvido em nenhuma resposta.
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          description: >
+            Dado de entrada transitorio. Usado pela API apenas para verificar a senha contra o
+            hash armazenado; nunca persistido em texto puro e nunca devolvido em nenhuma resposta.
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string

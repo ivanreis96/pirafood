@@ -1,17 +1,18 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { loadEnvironment } from './config/environment';
+import { getAllowedOrigins } from './auth/origin-guard';
 
 async function bootstrap(): Promise<void> {
   const environment = loadEnvironment();
   const app = await NestFactory.create(AppModule);
-  const allowedOrigins = (
-    process.env.WEB_ORIGIN ?? 'http://localhost:5173,http://127.0.0.1:5173'
-  ).split(',');
+  const allowedOrigins = getAllowedOrigins();
 
-  app.enableCors({ origin: allowedOrigins });
+  app.use(cookieParser());
+  app.enableCors({ origin: allowedOrigins, credentials: true });
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
 
   const swaggerConfig = new DocumentBuilder()
