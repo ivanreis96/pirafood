@@ -7,9 +7,11 @@ export default tseslint.config(
     ignores: [
       '**/node_modules/**',
       '**/dist/**',
+      '**/build/**',
       '**/coverage/**',
       '**/.vite/**',
       '**/generated/**',
+      '**/*.min.js',
     ],
   },
   eslint.configs.recommended,

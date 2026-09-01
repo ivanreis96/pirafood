@@ -6,6 +6,14 @@ import type { PropsWithChildren } from 'react';
 import { AccountPage } from './account-page';
 import { AUTH_ME_QUERY_KEY } from '../features/auth/use-auth';
 
+jest.mock('../features/establishments/establishment-create-form', () => ({
+  EstablishmentCreateForm: () => <div>EstablishmentCreateForm</div>,
+}));
+
+jest.mock('../features/establishments/establishments-list', () => ({
+  EstablishmentsList: () => <div>EstablishmentsList</div>,
+}));
+
 function response(body: unknown, status: number): Response {
   return { ok: status >= 200 && status < 300, status, json: async () => body } as Response;
 }

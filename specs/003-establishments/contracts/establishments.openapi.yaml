@@ -1,0 +1,139 @@
+openapi: 3.1.0
+info:
+  title: PiraFood Establishments API
+  version: 0.1.0
+  description: >
+    Contrato de criacao e leitura de estabelecimentos do PiraFood. Expoe apenas criacao,
+    listagem e leitura de detalhe dos estabelecimentos administrados pela pessoa autenticada.
+    Nao expoe edicao, exclusao, catalogo, pedidos, equipe ou qualquer funcionalidade de negocio
+    futura.
+paths:
+  /establishments:
+    post:
+      summary: Cria um novo Establishment e vincula automaticamente a pessoa autenticada como administradora
+      operationId: createEstablishment
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEstablishmentRequest'
+      responses:
+        '201':
+          description: Estabelecimento criado com sucesso; a pessoa autenticada recebe o vinculo administrativo automaticamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Establishment'
+        '400':
+          description: Nome ausente, vazio ou composto apenas por espacos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Requisicao rejeitada por validacao de Origin/Referer (mitigacao de CSRF em profundidade, fail-closed).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      summary: Lista os estabelecimentos administrados pela pessoa autenticada
+      operationId: listEstablishments
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Lista de estabelecimentos administrados pela pessoa autenticada (pode ser vazia).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Establishment'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /establishments/{id}:
+    get:
+      summary: Retorna os dados administrativos basicos de um Establishment especifico
+      operationId: getEstablishment
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: A pessoa autenticada possui vinculo administrativo com este estabelecimento.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Establishment'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Nenhum vinculo administrativo da pessoa autenticada com este identificador. Resposta
+            identica tanto quando o estabelecimento nao existe quanto quando existe mas pertence a
+            outra pessoa, para nao revelar diferenca util a um atacante.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: pirafood_session
+  schemas:
+    Establishment:
+      type: object
+      required:
+        - id
+        - name
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    CreateEstablishmentRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
