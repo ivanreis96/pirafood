@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
-import { useEstablishment } from '../features/establishments/use-establishments';
+import { useEstablishment } from '../../features/establishments/use-establishments';
 
 function formatDate(isoString: string): string {
   return new Date(isoString).toLocaleString('pt-BR');

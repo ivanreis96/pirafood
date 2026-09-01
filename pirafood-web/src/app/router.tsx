@@ -1,10 +1,10 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import type { ReactElement } from 'react';
-import { FoundationPage } from '../pages/foundation-page';
-import { RegisterPage } from '../pages/register-page';
-import { LoginPage } from '../pages/login-page';
-import { AccountPage } from '../pages/account-page';
-import { EstablishmentPage } from '../pages/establishment-page';
+import { FoundationPage } from '../pages/foundation/foundation-page';
+import { RegisterPage } from '../pages/auth/register-page';
+import { LoginPage } from '../pages/auth/login-page';
+import { AccountPage } from '../pages/account/account-page';
+import { EstablishmentPage } from '../pages/establishments/establishment-page';
 import { ProtectedRoute } from '../features/auth/protected-route';
 
 const router = createBrowserRouter([

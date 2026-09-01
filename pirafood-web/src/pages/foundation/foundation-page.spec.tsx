@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { FoundationPage } from './foundation-page';
 
-jest.mock('../features/integration/integration-query', () => ({
+jest.mock('../../features/integration/integration-query', () => ({
   useIntegrationStatus: () => ({
     isPending: false,
     isError: true,

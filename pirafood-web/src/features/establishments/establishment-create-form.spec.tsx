@@ -20,7 +20,7 @@ function renderForm() {
 describe('EstablishmentCreateForm', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('shows field validation errors for empty name', async () => {
@@ -34,7 +34,7 @@ describe('EstablishmentCreateForm', () => {
 
   it('shows a loading state while submitting and success on completion', async () => {
     let resolveFetch: (value: Response) => void = () => undefined;
-    global.fetch = jest.fn().mockImplementation(
+    globalThis.fetch = jest.fn().mockImplementation(
       () =>
         new Promise<Response>((resolve) => {
           resolveFetch = resolve;
@@ -60,7 +60,7 @@ describe('EstablishmentCreateForm', () => {
   });
 
   it('shows API error message when creation fails', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response({ message: 'Nome invalido.' }, 400));
+    globalThis.fetch = jest.fn().mockResolvedValue(response({ message: 'Nome invalido.' }, 400));
     const user = userEvent.setup();
     renderForm();
 
@@ -74,7 +74,7 @@ describe('EstablishmentCreateForm', () => {
   });
 
   it('is operable with keyboard only: tab order and submit via Enter', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(
         response(

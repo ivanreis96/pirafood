@@ -20,11 +20,11 @@ function createWrapper(client: QueryClient) {
 describe('useEstablishments', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('loads the authenticated user establishments list', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(
         response([{ id: 'est-1', name: 'Padaria', createdAt: '2026-09-01T00:00:00.000Z' }], 200),
@@ -40,11 +40,11 @@ describe('useEstablishments', () => {
 describe('useEstablishment', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('loads establishment detail on 200', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(
         response({ id: 'est-1', name: 'Padaria', createdAt: '2026-09-01T00:00:00.000Z' }, 200),
@@ -59,7 +59,7 @@ describe('useEstablishment', () => {
   });
 
   it('resolves to null on 404 so the UI can show not found', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response({ message: 'Not Found' }, 404));
+    globalThis.fetch = jest.fn().mockResolvedValue(response({ message: 'Not Found' }, 404));
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
     const { result } = renderHook(() => useEstablishment('est-missing'), {
@@ -73,11 +73,11 @@ describe('useEstablishment', () => {
 describe('useCreateEstablishment', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('invalidates establishments list query after successful creation', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(
         response({ id: 'est-1', name: 'Padaria', createdAt: '2026-09-01T00:00:00.000Z' }, 201),

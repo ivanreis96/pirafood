@@ -20,7 +20,7 @@ function renderForm(onSuccess?: (user: unknown) => void) {
 describe('RegisterForm', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('shows field validation errors for empty required fields', async () => {
@@ -34,7 +34,7 @@ describe('RegisterForm', () => {
 
   it('shows a loading state while submitting and a success message on success', async () => {
     let resolveFetch: (value: Response) => void = () => undefined;
-    global.fetch = jest.fn().mockImplementation(
+    globalThis.fetch = jest.fn().mockImplementation(
       () =>
         new Promise<Response>((resolve) => {
           resolveFetch = resolve;
@@ -56,7 +56,7 @@ describe('RegisterForm', () => {
   });
 
   it('shows the server error message for a duplicate/invalid email', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(response({ message: 'E-mail already registered.' }, 409));
     const user = userEvent.setup();
@@ -71,7 +71,7 @@ describe('RegisterForm', () => {
   });
 
   it('is fully operable via keyboard alone (SC-009): tab order, visible focus, and submission', async () => {
-    global.fetch = jest
+    globalThis.fetch = jest
       .fn()
       .mockResolvedValue(response({ id: '1', name: 'Ana', email: 'ana@example.com' }, 201));
     const user = userEvent.setup();

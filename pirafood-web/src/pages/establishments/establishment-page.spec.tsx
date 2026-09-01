@@ -1,9 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { ProtectedRoute } from '../features/auth/protected-route';
-import * as authModule from '../features/auth/use-auth';
-import * as establishmentsModule from '../features/establishments/use-establishments';
+import { ProtectedRoute } from '../../features/auth/protected-route';
+import * as authModule from '../../features/auth/use-auth';
+import * as establishmentsModule from '../../features/establishments/use-establishments';
 import { EstablishmentPage } from './establishment-page';
 
 function renderProtectedRoute(

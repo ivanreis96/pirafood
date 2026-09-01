@@ -4,13 +4,13 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { PropsWithChildren } from 'react';
 import { AccountPage } from './account-page';
-import { AUTH_ME_QUERY_KEY } from '../features/auth/use-auth';
+import { AUTH_ME_QUERY_KEY } from '../../features/auth/use-auth';
 
-jest.mock('../features/establishments/establishment-create-form', () => ({
+jest.mock('../../features/establishments/establishment-create-form', () => ({
   EstablishmentCreateForm: () => <div>EstablishmentCreateForm</div>,
 }));
 
-jest.mock('../features/establishments/establishments-list', () => ({
+jest.mock('../../features/establishments/establishments-list', () => ({
   EstablishmentsList: () => <div>EstablishmentsList</div>,
 }));
 
@@ -33,7 +33,7 @@ function renderWithUser(user: { id: string; name: string; email: string }) {
 describe('AccountPage', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it("renders the authenticated user's name and email from useCurrentUser()", () => {
@@ -44,7 +44,7 @@ describe('AccountPage', () => {
   });
 
   it('logout action invokes the mutation and navigates to /login', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response(undefined, 204));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(undefined, 204));
     const client = new QueryClient();
     client.setQueryData(AUTH_ME_QUERY_KEY, { id: 'user-1', name: 'Ana', email: 'ana@example.com' });
     const user = userEvent.setup();

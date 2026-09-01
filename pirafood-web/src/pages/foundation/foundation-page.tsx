@@ -1,5 +1,5 @@
-import { useIntegrationStatus } from '../features/integration/integration-query';
-import { IntegrationStatusCard } from '../features/integration/integration-status-card';
+import { useIntegrationStatus } from '../../features/integration/integration-query';
+import { IntegrationStatusCard } from '../../features/integration/integration-status-card';
 import type { ReactElement } from 'react';
 
 export function FoundationPage(): ReactElement {

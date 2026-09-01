@@ -19,11 +19,11 @@ describe('integration query', () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('returns a structured 503 response instead of treating it as a network failure', async () => {
-    global.fetch = jest.fn().mockResolvedValue(
+    globalThis.fetch = jest.fn().mockResolvedValue(
       response(
         {
           ...healthyResponse,
@@ -44,7 +44,7 @@ describe('integration query', () => {
       .fn()
       .mockRejectedValueOnce(new TypeError('Network error'))
       .mockResolvedValueOnce(response(healthyResponse, 200));
-    global.fetch = fetchMock;
+    globalThis.fetch = fetchMock;
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const wrapper = ({ children }: PropsWithChildren) => (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>

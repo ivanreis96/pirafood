@@ -23,11 +23,11 @@ function createWrapper(client: QueryClient) {
 describe('useCurrentUser', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('resolves to the authenticated user on 200', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response(user, 200));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(user, 200));
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
     const { result } = renderHook(() => useCurrentUser(), { wrapper: createWrapper(client) });
@@ -36,7 +36,7 @@ describe('useCurrentUser', () => {
   });
 
   it('resolves to null (unauthenticated) on 401', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response({ message: 'Unauthorized' }, 401));
+    globalThis.fetch = jest.fn().mockResolvedValue(response({ message: 'Unauthorized' }, 401));
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
     const { result } = renderHook(() => useCurrentUser(), { wrapper: createWrapper(client) });
@@ -49,11 +49,11 @@ describe('useCurrentUser', () => {
 describe('mutations update the auth/me cache', () => {
   afterEach(() => {
     jest.restoreAllMocks();
-    delete (global as Partial<typeof global>).fetch;
+    delete (globalThis as Partial<typeof globalThis>).fetch;
   });
 
   it('useLoginMutation sets the cache to the logged-in user on success', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response(user, 200));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(user, 200));
     const client = new QueryClient();
     const { result } = renderHook(() => useLoginMutation(), { wrapper: createWrapper(client) });
 
@@ -65,7 +65,7 @@ describe('mutations update the auth/me cache', () => {
   });
 
   it('useLogoutMutation clears the cache to null on success', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response(undefined, 204));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(undefined, 204));
     const client = new QueryClient();
     client.setQueryData(AUTH_ME_QUERY_KEY, user);
     const { result } = renderHook(() => useLogoutMutation(), { wrapper: createWrapper(client) });
@@ -78,7 +78,7 @@ describe('mutations update the auth/me cache', () => {
   });
 
   it('useRegisterMutation resolves with the created user without touching auth/me cache', async () => {
-    global.fetch = jest.fn().mockResolvedValue(response(user, 201));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(user, 201));
     const client = new QueryClient();
     const { result } = renderHook(() => useRegisterMutation(), { wrapper: createWrapper(client) });
     let createdUser: unknown;

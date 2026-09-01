@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import type { ReactElement } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { useCurrentUser, useLogoutMutation } from '../features/auth/use-auth';
-import { EstablishmentCreateForm } from '../features/establishments/establishment-create-form';
-import { EstablishmentsList } from '../features/establishments/establishments-list';
+import { useCurrentUser, useLogoutMutation } from '../../features/auth/use-auth';
+import { EstablishmentCreateForm } from '../../features/establishments/establishment-create-form';
+import { EstablishmentsList } from '../../features/establishments/establishments-list';
 
 export function AccountPage(): ReactElement {
   const { data: user } = useCurrentUser();
