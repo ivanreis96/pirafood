@@ -1,0 +1,362 @@
+openapi: 3.1.0
+info:
+  title: PiraFood Product Catalog API
+  version: 0.1.0
+  description: >
+    Contrato REST de gerenciamento do catalogo de produtos para estabelecimentos do PiraFood.
+    Expoe criacao, listagem, consulta, edicao e alteracao idempotente de status (ativar/desativar).
+paths:
+  /establishments/{establishmentId}/products:
+    post:
+      summary: Cria um novo produto no catalogo do estabelecimento especificado
+      operationId: createProduct
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: establishmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductRequest'
+      responses:
+        '201':
+          description: Produto criado com sucesso com status inicial ativo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: Nome vazio/inválido ou preco <= 0.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Requisicao rejeitada por validacao de Origin/Referer (CSRF).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Estabelecimento inexistente ou pessoa autenticada nao possui vinculo administrativo com ele.
+            Resposta observavelmente equivalente (status 404, payload JSON e mensagem 'Establishment not found.' identicos).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      summary: Lista todos os produtos (ativos e inativos) do estabelecimento especificado
+      operationId: listProducts
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: establishmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Lista de produtos do estabelecimento (pode ser vazia).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Estabelecimento inexistente ou pessoa autenticada nao possui vinculo administrativo com ele.
+            Resposta observavelmente equivalente (status 404, payload JSON e mensagem 'Establishment not found.' identicos).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /establishments/{establishmentId}/products/{productId}:
+    get:
+      summary: Retorna os detalhes de um produto especifico do estabelecimento
+      operationId: getProduct
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: establishmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Detalhes do produto retornados com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Produto ou estabelecimento nao encontrado, ou a pessoa autenticada nao administra o estabelecimento.
+            Resposta observavelmente equivalente em status HTTP (404), payload JSON e mensagem de erro, sem vazar a existencia do recurso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    patch:
+      summary: Atualiza os dados editaveis de um produto (nome, descricao, preco)
+      operationId: updateProduct
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: establishmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductRequest'
+      responses:
+        '200':
+          description: Produto atualizado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: Dados de atualizacao invalidos (nome vazio ou preco <= 0).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Requisicao rejeitada por validacao CSRF.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Produto ou estabelecimento nao encontrado, ou a pessoa autenticada nao administra o estabelecimento.
+            Resposta observavelmente equivalente em status HTTP (404), payload JSON e mensagem de erro.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /establishments/{establishmentId}/products/{productId}/activate:
+    patch:
+      summary: Ativa um produto inativo (operacao idempotente)
+      operationId: activateProduct
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: establishmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Produto ativado ou mantido ativo com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Requisicao rejeitada por CSRF.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Produto ou estabelecimento nao encontrado, ou a pessoa autenticada nao administra o estabelecimento.
+            Resposta observavelmente equivalente em status HTTP (404), payload JSON e mensagem de erro.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /establishments/{establishmentId}/products/{productId}/deactivate:
+    patch:
+      summary: Desativa um produto ativo (operacao idempotente)
+      operationId: deactivateProduct
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: establishmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Produto desativado ou mantido inativo com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '401':
+          description: Ausencia de sessao autenticada valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Requisicao rejeitada por CSRF.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: >-
+            Produto ou estabelecimento nao encontrado, ou a pessoa autenticada nao administra o estabelecimento.
+            Resposta observavelmente equivalente em status HTTP (404), payload JSON e mensagem de erro.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: pirafood_session
+  schemas:
+    Product:
+      type: object
+      required:
+        - id
+        - establishmentId
+        - name
+        - priceInCents
+        - isActive
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        establishmentId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        priceInCents:
+          type: integer
+          minimum: 1
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CreateProductRequest:
+      type: object
+      required:
+        - name
+        - priceInCents
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          nullable: true
+        priceInCents:
+          type: integer
+          minimum: 1
+    UpdateProductRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          nullable: true
+        priceInCents:
+          type: integer
+          minimum: 1
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
