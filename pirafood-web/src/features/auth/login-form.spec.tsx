@@ -31,7 +31,7 @@ describe('LoginForm', () => {
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
     await waitFor(() => {
-      expect(screen.findAllByRole('alert')).not.toHaveLength(0);
+      expect(screen.getAllByRole('alert')).not.toHaveLength(0);
     });
   });
 
@@ -50,9 +50,15 @@ describe('LoginForm', () => {
     await user.type(screen.getByLabelText('Senha'), 'correct horse battery staple');
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
-    expect(await screen.findByRole('button', { name: 'Entrando...' })).toBeDisabled();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Entrando...' })).toBeDisabled();
+    });
 
     resolveFetch(response({ id: '1', name: 'Ana', email: 'ana@example.com' }, 200));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: 'Entrando...' })).not.toBeInTheDocument();
+    });
   });
 
   it('shows the same generic failure message regardless of cause (nonexistent email or wrong password)', async () => {
