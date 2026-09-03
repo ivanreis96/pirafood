@@ -5,6 +5,7 @@ import { RegisterPage } from '../pages/auth/register-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { AccountPage } from '../pages/account/account-page';
 import { EstablishmentPage } from '../pages/establishments/establishment-page';
+import { ProductsPage } from '../pages/products/products-page';
 import { ProtectedRoute } from '../features/auth/protected-route';
 
 const router = createBrowserRouter([
@@ -24,6 +25,14 @@ const router = createBrowserRouter([
     element: (
       <ProtectedRoute>
         <EstablishmentPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: '/establishments/:establishmentId/products',
+    element: (
+      <ProtectedRoute>
+        <ProductsPage />
       </ProtectedRoute>
     ),
   },

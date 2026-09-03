@@ -61,6 +61,14 @@ export function EstablishmentPage(): ReactElement {
           <span className="font-medium">Criado em:</span>{' '}
           {formatDate(establishmentQuery.data.createdAt)}
         </p>
+        <div className="mt-6 pt-4 border-t border-[#e7e1dc]">
+          <Link
+            to={`/establishments/${establishmentId}/products`}
+            className="inline-block rounded-md bg-[#e85d3f] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#cf4930] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e85d3f]"
+          >
+            Gerenciar catalogo de produtos
+          </Link>
+        </div>
       </Card>
     </main>
   );

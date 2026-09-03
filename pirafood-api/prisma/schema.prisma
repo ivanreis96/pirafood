@@ -23,6 +23,7 @@ model Establishment {
   createdAt DateTime @default(now())
 
   administrators EstablishmentAdministrator[]
+  products       Product[]
 }
 
 model EstablishmentAdministrator {
@@ -35,5 +36,20 @@ model EstablishmentAdministrator {
   establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
 
   @@unique([userId, establishmentId])
+  @@index([establishmentId])
+}
+
+model Product {
+  id              String        @id @default(uuid())
+  establishmentId String
+  name            String
+  description     String?
+  priceInCents    Int
+  isActive        Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  establishment   Establishment @relation(fields: [establishmentId], references: [id])
+
   @@index([establishmentId])
 }

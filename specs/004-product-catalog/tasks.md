@@ -17,8 +17,8 @@
 
 **Purpose**: Shared contract definitions and interface types in `@pirafood/contracts`
 
-- [ ] T001 Export Product DTO interfaces (`Product`, `CreateProductRequest`, `UpdateProductRequest`) in `pirafood-contracts/src/products.ts`
-- [ ] T002 Re-export product contracts in `pirafood-contracts/src/index.ts`
+- [x] T001 Export Product DTO interfaces (`Product`, `CreateProductRequest`, `UpdateProductRequest`) in `pirafood-contracts/src/products.ts`
+- [x] T002 Re-export product contracts in `pirafood-contracts/src/index.ts`
 
 ---
 
@@ -28,10 +28,10 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Define `Product` model and inverse relation in `Establishment` without `onDelete: Cascade` in `pirafood-api/prisma/schema.prisma`
-- [ ] T004 Generate versioned Prisma migration for `Product` table in `pirafood-api/prisma/migrations/`
-- [ ] T005 Update `EstablishmentAccessGuard` to support `request.params.establishmentId ?? request.params.id` in `pirafood-api/src/establishments/establishment-access.guard.ts`
-- [ ] T006 Update unit test for `EstablishmentAccessGuard` verifying `params.establishmentId` support in `pirafood-api/src/establishments/establishment-access.guard.spec.ts`
+- [x] T003 Define `Product` model and inverse relation in `Establishment` without `onDelete: Cascade` in `pirafood-api/prisma/schema.prisma`
+- [x] T004 Generate versioned Prisma migration for `Product` table in `pirafood-api/prisma/migrations/`
+- [x] T005 Update `EstablishmentAccessGuard` to support `request.params.establishmentId ?? request.params.id` in `pirafood-api/src/establishments/establishment-access.guard.ts`
+- [x] T006 Update unit test for `EstablishmentAccessGuard` verifying `params.establishmentId` support in `pirafood-api/src/establishments/establishment-access.guard.spec.ts`
 
 **Checkpoint**: Database schema and multi-tenant guard ready - user story implementation can now begin
 
@@ -45,31 +45,31 @@
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T007 [P] [US1] Create unit spec for DTO validation (`CreateProductDto`) in `pirafood-api/src/products/dto/create-product.dto.spec.ts`
-- [ ] T008 [P] [US1] Create unit spec for `ProductsService.create` and `list` in `pirafood-api/src/products/products.service.spec.ts`
-- [ ] T009 [P] [US1] Create unit spec for `ProductsController` (creation and list) in `pirafood-api/src/products/products.controller.spec.ts`
-- [ ] T010 [P] [US1] Create HTTP integration spec for product creation, list, and multi-tenant isolation in `pirafood-api/src/products/products.integration.spec.ts`
-- [ ] T011 [P] [US1] Create OpenAPI contract test for `/establishments/{establishmentId}/products` in `pirafood-api/src/products/products.openapi.spec.ts`
-- [ ] T012 [P] [US1] Create component spec for `ProductsList` in `pirafood-web/src/features/products/products-list.spec.tsx`
-- [ ] T013 [P] [US1] Create component spec for `ProductForm` in `pirafood-web/src/features/products/product-form.spec.tsx`
+- [x] T007 [P] [US1] Create unit spec for DTO validation (`CreateProductDto`) in `pirafood-api/src/products/dto/create-product.dto.spec.ts`
+- [x] T008 [P] [US1] Create unit spec for `ProductsService.create` and `list` in `pirafood-api/src/products/products.service.spec.ts`
+- [x] T009 [P] [US1] Create unit spec for `ProductsController` (creation and list) in `pirafood-api/src/products/products.controller.spec.ts`
+- [x] T010 [P] [US1] Create HTTP integration spec for product creation, list, and multi-tenant isolation in `pirafood-api/src/products/products.integration.spec.ts`
+- [x] T011 [P] [US1] Create OpenAPI contract test for `/establishments/{establishmentId}/products` in `pirafood-api/src/products/products.openapi.spec.ts`
+- [x] T012 [P] [US1] Create component spec for `ProductsList` in `pirafood-web/src/features/products/products-list.spec.tsx`
+- [x] T013 [P] [US1] Create component spec for `ProductForm` in `pirafood-web/src/features/products/product-form.spec.tsx`
 
 ### Backend Implementation for User Story 1
 
-- [ ] T014 [US1] Create `CreateProductDto` with `class-validator` (name non-empty after `.trim()`, `priceInCents > 0`, optional description) in `pirafood-api/src/products/dto/create-product.dto.ts`
-- [ ] T015 [US1] Create Swagger response DTOs (`ProductDto`, `ErrorResponseDto`) in `pirafood-api/src/products/products.swagger.ts`
-- [ ] T016 [US1] Implement `ProductsService.create` and `ProductsService.listForEstablishment` with description `.trim()` / `null` sanitization and `isActive = true` default in `pirafood-api/src/products/products.service.ts`
-- [ ] T017 [US1] Implement `ProductsController` (`POST` with `OriginGuard` and `GET` with `JwtAuthGuard` + `EstablishmentAccessGuard`) in `pirafood-api/src/products/products.controller.ts`
-- [ ] T018 [US1] Register `ProductsModule` importing `PrismaModule` in `pirafood-api/src/products/products.module.ts` and attach to `AppModule` in `pirafood-api/src/app.module.ts`
+- [x] T014 [US1] Create `CreateProductDto` with `class-validator` (name non-empty after `.trim()`, `priceInCents > 0`, optional description) in `pirafood-api/src/products/dto/create-product.dto.ts`
+- [x] T015 [US1] Create Swagger response DTOs (`ProductDto`, `ErrorResponseDto`) in `pirafood-api/src/products/products.swagger.ts`
+- [x] T016 [US1] Implement `ProductsService.create` and `ProductsService.listForEstablishment` with description `.trim()` / `null` sanitization and `isActive = true` default in `pirafood-api/src/products/products.service.ts`
+- [x] T017 [US1] Implement `ProductsController` (`POST` with `OriginGuard` and `GET` with `JwtAuthGuard` + `EstablishmentAccessGuard`) in `pirafood-api/src/products/products.controller.ts`
+- [x] T018 [US1] Register `ProductsModule` importing `PrismaModule` in `pirafood-api/src/products/products.module.ts` and attach to `AppModule` in `pirafood-api/src/app.module.ts`
 
 ### Frontend Implementation for User Story 1
 
-- [ ] T019 [P] [US1] Implement Zod schema for product creation/editing in `pirafood-web/src/features/products/product-schemas.ts`
-- [ ] T020 [US1] Implement `createProduct` and `listProducts` fetch API client in `pirafood-web/src/features/products/products-api.ts`
-- [ ] T021 [US1] Implement TanStack Query custom hooks (`useProducts`, `useCreateProduct`) in `pirafood-web/src/features/products/use-products.ts`
-- [ ] T022 [US1] Implement `ProductForm` component with validation errors and BRL price input in `pirafood-web/src/features/products/product-form.tsx`
-- [ ] T023 [US1] Implement `ProductsList` component with empty, loading, error states, and BRL formatted prices in `pirafood-web/src/features/products/products-list.tsx`
-- [ ] T024 [US1] Create `ProductsPage` composing form, list, and establishment header in `pirafood-web/src/pages/products/products-page.tsx`
-- [ ] T025 [US1] Register protected route `/establishments/:establishmentId/products` in `pirafood-web/src/app/router.tsx`
+- [x] T019 [P] [US1] Implement Zod schema for product creation/editing in `pirafood-web/src/features/products/product-schemas.ts`
+- [x] T020 [US1] Implement `createProduct` and `listProducts` fetch API client in `pirafood-web/src/features/products/products-api.ts`
+- [x] T021 [US1] Implement TanStack Query custom hooks (`useProducts`, `useCreateProduct`) in `pirafood-web/src/features/products/use-products.ts`
+- [x] T022 [US1] Implement `ProductForm` component with validation errors and BRL price input in `pirafood-web/src/features/products/product-form.tsx`
+- [x] T023 [US1] Implement `ProductsList` component with empty, loading, error states, and BRL formatted prices in `pirafood-web/src/features/products/products-list.tsx`
+- [x] T024 [US1] Create `ProductsPage` composing form, list, and establishment header in `pirafood-web/src/pages/products/products-page.tsx`
+- [x] T025 [US1] Register protected route `/establishments/:establishmentId/products` in `pirafood-web/src/app/router.tsx`
 
 **Checkpoint**: User Story 1 (MVP) fully functional and testable independently
 
@@ -83,23 +83,23 @@
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T026 [P] [US2] Add unit tests for `UpdateProductDto` in `pirafood-api/src/products/dto/update-product.dto.spec.ts`
-- [ ] T027 [P] [US2] Add unit tests for `ProductsService.getById` and `ProductsService.update` in `pirafood-api/src/products/products.service.spec.ts`
-- [ ] T028 [P] [US2] Add HTTP integration tests for `GET` and `PATCH /establishments/:establishmentId/products/:productId` (including FR-014 404 observable equivalence) in `pirafood-api/src/products/products.integration.spec.ts`
-- [ ] T029 [P] [US2] Add page/component test for product detail and edit flow in `pirafood-web/src/pages/products/products-page.spec.tsx`
+- [x] T026 [P] [US2] Add unit tests for `UpdateProductDto` in `pirafood-api/src/products/dto/update-product.dto.spec.ts`
+- [x] T027 [P] [US2] Add unit tests for `ProductsService.getById` and `ProductsService.update` in `pirafood-api/src/products/products.service.spec.ts`
+- [x] T028 [P] [US2] Add HTTP integration tests for `GET` and `PATCH /establishments/:establishmentId/products/:productId` (including FR-014 404 observable equivalence) in `pirafood-api/src/products/products.integration.spec.ts`
+- [x] T029 [P] [US2] Add page/component test for product detail and edit flow in `pirafood-web/src/pages/products/products-page.spec.tsx`
 
 ### Backend Implementation for User Story 2
 
-- [ ] T030 [US2] Create `UpdateProductDto` with optional validated fields in `pirafood-api/src/products/dto/update-product.dto.ts`
-- [ ] T031 [US2] Implement `ProductsService.getByIdForEstablishment` and `ProductsService.update` with `(id, establishmentId)` filter and FR-014 `NotFoundException('Product not found.')` in `pirafood-api/src/products/products.service.ts`
-- [ ] T032 [US2] Add `GET` and `PATCH` endpoints for `:productId` in `pirafood-api/src/products/products.controller.ts`
+- [x] T030 [US2] Create `UpdateProductDto` with optional validated fields in `pirafood-api/src/products/dto/update-product.dto.ts`
+- [x] T031 [US2] Implement `ProductsService.getByIdForEstablishment` and `ProductsService.update` with `(id, establishmentId)` filter and FR-014 `NotFoundException('Product not found.')` in `pirafood-api/src/products/products.service.ts`
+- [x] T032 [US2] Add `GET` and `PATCH` endpoints for `:productId` in `pirafood-api/src/products/products.controller.ts`
 
 ### Frontend Implementation for User Story 2
 
-- [ ] T033 [US2] Add `getProduct` and `updateProduct` methods in `pirafood-web/src/features/products/products-api.ts`
-- [ ] T034 [US2] Add `useProduct` and `useUpdateProduct` hooks in `pirafood-web/src/features/products/use-products.ts`
-- [ ] T035 [US2] Add edit modal/card or inline mode in `pirafood-web/src/features/products/product-form.tsx` or `pirafood-web/src/features/products/product-detail-card.tsx`
-- [ ] T036 [US2] Integrate edit action into `ProductsList` and `ProductsPage` in `pirafood-web/src/pages/products/products-page.tsx`
+- [x] T033 [US2] Add `getProduct` and `updateProduct` methods in `pirafood-web/src/features/products/products-api.ts`
+- [x] T034 [US2] Add `useProduct` and `useUpdateProduct` hooks in `pirafood-web/src/features/products/use-products.ts`
+- [x] T035 [US2] Add edit modal/card or inline mode in `pirafood-web/src/features/products/product-form.tsx` or `pirafood-web/src/features/products/product-detail-card.tsx`
+- [x] T036 [US2] Integrate edit action into `ProductsList` and `ProductsPage` in `pirafood-web/src/pages/products/products-page.tsx`
 
 **Checkpoint**: User Stories 1 AND 2 work independently and seamlessly together
 
@@ -113,20 +113,20 @@
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T037 [P] [US3] Add unit tests for `ProductsService.activate` and `ProductsService.deactivate` (verifying idempotency) in `pirafood-api/src/products/products.service.spec.ts`
-- [ ] T038 [P] [US3] Add HTTP integration tests for `PATCH :productId/activate` and `:productId/deactivate` in `pirafood-api/src/products/products.integration.spec.ts`
-- [ ] T039 [P] [US3] Add component tests for status toggle buttons and visual badges in `pirafood-web/src/features/products/products-list.spec.tsx`
+- [x] T037 [P] [US3] Add unit tests for `ProductsService.activate` and `ProductsService.deactivate` (verifying idempotency) in `pirafood-api/src/products/products.service.spec.ts`
+- [x] T038 [P] [US3] Add HTTP integration tests for `PATCH :productId/activate` and `:productId/deactivate` in `pirafood-api/src/products/products.integration.spec.ts`
+- [x] T039 [P] [US3] Add component tests for status toggle buttons and visual badges in `pirafood-web/src/features/products/products-list.spec.tsx`
 
 ### Backend Implementation for User Story 3
 
-- [ ] T040 [US3] Implement `ProductsService.activate` and `ProductsService.deactivate` with state check for idempotency in `pirafood-api/src/products/products.service.ts`
-- [ ] T041 [US3] Add `PATCH :productId/activate` and `PATCH :productId/deactivate` endpoints with `OriginGuard` in `pirafood-api/src/products/products.controller.ts`
+- [x] T040 [US3] Implement `ProductsService.activate` and `ProductsService.deactivate` with state check for idempotency in `pirafood-api/src/products/products.service.ts`
+- [x] T041 [US3] Add `PATCH :productId/activate` and `PATCH :productId/deactivate` endpoints with `OriginGuard` in `pirafood-api/src/products/products.controller.ts`
 
 ### Frontend Implementation for User Story 3
 
-- [ ] T042 [US3] Add `activateProduct` and `deactivateProduct` methods in `pirafood-web/src/features/products/products-api.ts`
-- [ ] T043 [US3] Add `useActivateProduct` and `useDeactivateProduct` mutation hooks in `pirafood-web/src/features/products/use-products.ts`
-- [ ] T044 [US3] Add status badge (Ativo/Inativo) and activate/deactivate action controls in `pirafood-web/src/features/products/products-list.tsx`
+- [x] T042 [US3] Add `activateProduct` and `deactivateProduct` methods in `pirafood-web/src/features/products/products-api.ts`
+- [x] T043 [US3] Add `useActivateProduct` and `useDeactivateProduct` mutation hooks in `pirafood-web/src/features/products/use-products.ts`
+- [x] T044 [US3] Add status badge (Ativo/Inativo) and activate/deactivate action controls in `pirafood-web/src/features/products/products-list.tsx`
 
 **Checkpoint**: All three user stories fully functional and testable independently
 
@@ -136,9 +136,9 @@
 
 **Purpose**: Keyboard accessibility, focus management, contract alignment, and end-to-end quickstart validation
 
-- [ ] T045 [P] Verify and refine keyboard navigation, visible focus indicator, and non-color-only status badges following the Design System and existing components in `pirafood-web/src/features/products/products-list.tsx` and `product-form.tsx`
-- [ ] T046 Run end-to-end validation scenarios from `specs/004-product-catalog/quickstart.md`
-- [ ] T047 [P] Execute project-wide Quality Gate (`npm run lint`, `npm run format:check`, `npm run build`, `npm run test`) across monorepo
+- [x] T045 [P] Verify and refine keyboard navigation, visible focus indicator, and non-color-only status badges following the Design System and existing components in `pirafood-web/src/features/products/products-list.tsx` and `product-form.tsx`
+- [x] T046 Run end-to-end validation scenarios from `specs/004-product-catalog/quickstart.md`
+- [x] T047 [P] Execute project-wide Quality Gate (`npm run lint`, `npm run format:check`, `npm run build`, `npm run test`) across monorepo
 
 ---
 

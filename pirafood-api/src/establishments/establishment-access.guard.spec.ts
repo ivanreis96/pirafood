@@ -13,6 +13,20 @@ function createContext(userId: string | undefined, establishmentId: string): Exe
   } as unknown as ExecutionContext;
 }
 
+function createContextWithEstablishmentId(
+  userId: string | undefined,
+  establishmentId: string,
+): ExecutionContext {
+  return {
+    switchToHttp: () => ({
+      getRequest: () => ({
+        user: userId ? { id: userId, name: 'Ana', email: 'ana@example.com' } : undefined,
+        params: { establishmentId },
+      }),
+    }),
+  } as unknown as ExecutionContext;
+}
+
 describe('EstablishmentAccessGuard', () => {
   it('allows access when an administrative link exists for (userId, establishmentId)', async () => {
     const findUnique = jest.fn().mockResolvedValue({ id: 'link-1' });
@@ -23,6 +37,30 @@ describe('EstablishmentAccessGuard', () => {
 
     await expect(
       guard.canActivate(createContext('user-1', '550e8400-e29b-41d4-a716-446655440000')),
+    ).resolves.toBe(true);
+
+    expect(findUnique).toHaveBeenCalledWith({
+      where: {
+        userId_establishmentId: {
+          userId: 'user-1',
+          establishmentId: '550e8400-e29b-41d4-a716-446655440000',
+        },
+      },
+      select: { id: true },
+    });
+  });
+
+  it('allows access when establishmentId is supplied in params.establishmentId', async () => {
+    const findUnique = jest.fn().mockResolvedValue({ id: 'link-1' });
+    const prisma = {
+      establishmentAdministrator: { findUnique },
+    } as unknown as PrismaService;
+    const guard = new EstablishmentAccessGuard(prisma);
+
+    await expect(
+      guard.canActivate(
+        createContextWithEstablishmentId('user-1', '550e8400-e29b-41d4-a716-446655440000'),
+      ),
     ).resolves.toBe(true);
 
     expect(findUnique).toHaveBeenCalledWith({

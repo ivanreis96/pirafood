@@ -17,11 +17,14 @@ export class EstablishmentAccessGuard implements CanActivate {
   constructor(private readonly prisma: PrismaService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context
-      .switchToHttp()
-      .getRequest<Request & { user?: AuthenticatedUser; params: { id?: string } }>();
+    const request = context.switchToHttp().getRequest<
+      Request & {
+        user?: AuthenticatedUser;
+        params: { id?: string; establishmentId?: string };
+      }
+    >();
     const userId = request.user?.id;
-    const establishmentId = request.params.id;
+    const establishmentId = request.params.establishmentId ?? request.params.id;
 
     if (!userId) {
       throw new UnauthorizedException('Invalid session.');
