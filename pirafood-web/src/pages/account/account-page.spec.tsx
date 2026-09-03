@@ -44,7 +44,7 @@ describe('AccountPage', () => {
   });
 
   it('logout action invokes the mutation and navigates to /login', async () => {
-    globalThis.fetch = jest.fn().mockResolvedValue(response(undefined, 204));
+    globalThis.fetch = jest.fn().mockResolvedValue(response(null, 204));
     const client = new QueryClient();
     client.setQueryData(AUTH_ME_QUERY_KEY, { id: 'user-1', name: 'Ana', email: 'ana@example.com' });
     const user = userEvent.setup();

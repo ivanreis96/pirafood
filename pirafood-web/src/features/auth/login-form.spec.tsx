@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import type { PropsWithChildren } from 'react';
 import { LoginForm } from './login-form';
 
+
 function response(body: unknown, status: number): Response {
   return { ok: status >= 200 && status < 300, status, json: async () => body } as Response;
 }
@@ -29,7 +30,9 @@ describe('LoginForm', () => {
 
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
-    expect(await screen.findAllByRole('alert')).not.toHaveLength(0);
+    await waitFor(() => {
+      expect(screen.findAllByRole('alert')).not.toHaveLength(0);
+    });
   });
 
   it('shows a loading state while submitting', async () => {
