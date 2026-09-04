@@ -6,8 +6,13 @@ import {
   deactivateProduct,
   getProduct,
   listProducts,
+  listPublicProducts,
   updateProduct,
 } from './products-api';
+
+export function publicProductsQueryKey(establishmentId: string) {
+  return ['public-products', establishmentId] as const;
+}
 
 export function productsQueryKey(establishmentId: string) {
   return ['products', establishmentId] as const;
@@ -15,6 +20,14 @@ export function productsQueryKey(establishmentId: string) {
 
 export function productDetailQueryKey(establishmentId: string, productId: string) {
   return ['products', establishmentId, productId] as const;
+}
+
+export function usePublicProducts(establishmentId: string) {
+  return useQuery({
+    queryKey: publicProductsQueryKey(establishmentId),
+    queryFn: () => listPublicProducts(establishmentId),
+    enabled: Boolean(establishmentId),
+  });
 }
 
 export function useProducts(establishmentId: string) {

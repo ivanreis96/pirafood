@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import type { PropsWithChildren } from 'react';
 import { LoginForm } from './login-form';
 
-
 function response(body: unknown, status: number): Response {
   return { ok: status >= 200 && status < 300, status, json: async () => body } as Response;
 }

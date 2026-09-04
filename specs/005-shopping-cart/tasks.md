@@ -17,8 +17,8 @@
 
 **Purpose**: Shared contract definitions and interface types in `@pirafood/contracts`
 
-- [ ] T001 Export public catalog and cart interfaces (`PublicProduct`, `Cart`, `CartItem`, `PersistedCart`, `PersistedCartItem`) in `pirafood-contracts/src/cart.ts`
-- [ ] T002 Re-export cart contracts in `pirafood-contracts/src/index.ts`
+- [x] T001 Export public catalog and cart interfaces (`PublicProduct`, `Cart`, `CartItem`, `PersistedCart`, `PersistedCartItem`) in `pirafood-contracts/src/cart.ts`
+- [x] T002 Re-export cart contracts in `pirafood-contracts/src/index.ts`
 
 ---
 
@@ -28,13 +28,13 @@
 
 **⚠️ CRITICAL**: No user story frontend work can begin until this phase is complete
 
-- [ ] T003 Implement `ProductsService.listPublicForEstablishment` (filtering exclusively `isActive: true` on `Product` model) in `pirafood-api/src/products/products.service.ts`
-- [ ] T004 Add Swagger response DTO `PublicProductDto` in `pirafood-api/src/products/products.swagger.ts`
-- [ ] T005 Implement unauthenticated endpoint `GET /public/establishments/:establishmentId/products` in `pirafood-api/src/products/products.controller.ts`
-- [ ] T006 [P] Add unit tests for `ProductsService.listPublicForEstablishment` in `pirafood-api/src/products/products.service.spec.ts`
-- [ ] T007 [P] Add unit tests for `ProductsController.listPublic` in `pirafood-api/src/products/products.controller.spec.ts`
-- [ ] T008 [P] Add HTTP integration test for public catalog query and 404 behavior in `pirafood-api/src/products/products.integration.spec.ts`
-- [ ] T009 [P] Add OpenAPI contract test for `/public/establishments/{establishmentId}/products` in `pirafood-api/src/products/products.openapi.spec.ts`
+- [x] T003 Implement `ProductsService.listPublicForEstablishment` (filtering exclusively `isActive: true` on `Product` model) in `pirafood-api/src/products/products.service.ts`
+- [x] T004 Add Swagger response DTO `PublicProductDto` in `pirafood-api/src/products/products.swagger.ts`
+- [x] T005 Implement unauthenticated endpoint `GET /public/establishments/:establishmentId/products` in `pirafood-api/src/products/products.controller.ts`
+- [x] T006 [P] Add unit tests for `ProductsService.listPublicForEstablishment` in `pirafood-api/src/products/products.service.spec.ts`
+- [x] T007 [P] Add unit tests for `ProductsController.listPublic` in `pirafood-api/src/products/products.controller.spec.ts`
+- [x] T008 [P] Add HTTP integration test for public catalog query and 404 behavior in `pirafood-api/src/products/products.integration.spec.ts`
+- [x] T009 [P] Add OpenAPI contract test for `/public/establishments/{establishmentId}/products` in `pirafood-api/src/products/products.openapi.spec.ts`
 
 **Checkpoint**: Backend public catalog ready and tested - user story implementation on frontend can begin
 
@@ -48,15 +48,15 @@
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T010 [P] [US1] Create unit spec for public catalog fetch client in `pirafood-web/src/features/products/products-api.spec.ts`
-- [ ] T011 [P] [US1] Create component spec for `PublicCatalogPage` (loading, empty, success, error states) in `pirafood-web/src/pages/public/public-catalog-page.spec.tsx`
+- [x] T010 [P] [US1] Create unit spec for public catalog fetch client in `pirafood-web/src/features/products/products-api.spec.ts`
+- [x] T011 [P] [US1] Create component spec for `PublicCatalogPage` (loading, empty, success, error states) in `pirafood-web/src/pages/public/public-catalog-page.spec.tsx`
 
 ### Frontend Implementation for User Story 1
 
-- [ ] T012 [US1] Implement `listPublicProducts` fetch client in `pirafood-web/src/features/products/products-api.ts`
-- [ ] T013 [US1] Implement `usePublicProducts` hook with TanStack Query in `pirafood-web/src/features/products/use-products.ts`
-- [ ] T014 [US1] Create `PublicCatalogPage` composing the public active products list with loading, empty, and error states in `pirafood-web/src/pages/public/public-catalog-page.tsx`
-- [ ] T015 [US1] Register public route `/e/:establishmentId` in `pirafood-web/src/app/router.tsx`
+- [x] T012 [US1] Implement `listPublicProducts` fetch client in `pirafood-web/src/features/products/products-api.ts`
+- [x] T013 [US1] Implement `usePublicProducts` hook with TanStack Query in `pirafood-web/src/features/products/use-products.ts`
+- [x] T014 [US1] Create `PublicCatalogPage` composing the public active products list with loading, empty, and error states in `pirafood-web/src/pages/public/public-catalog-page.tsx`
+- [x] T015 [US1] Register public route `/e/:establishmentId` in `pirafood-web/src/app/router.tsx`
 
 **Checkpoint**: User Story 1 (MVP) fully functional and testable independently
 
@@ -70,17 +70,17 @@
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T016 [P] [US2] Create unit test for cart state, addition, quantity increment, minimal localStorage persistence, rehydration on reload/reopen, and verification that derived values (totalItems, subtotalInCents, isUnavailable) are computed in memory and not persisted as ground truth in `pirafood-web/src/features/cart/use-cart.spec.ts`
-- [ ] T017 [P] [US2] Create component test for Cart button / badge and Cart Sheet in `pirafood-web/src/features/cart/cart-sheet.spec.tsx`
+- [x] T016 [P] [US2] Create unit test for cart state, addition, quantity increment, minimal localStorage persistence, rehydration on reload/reopen, and verification that derived values (totalItems, subtotalInCents, isUnavailable) are computed in memory and not persisted as ground truth in `pirafood-web/src/features/cart/use-cart.spec.tsx`
+- [x] T017 [P] [US2] Create component test for Cart button / badge and Cart Sheet in `pirafood-web/src/features/cart/cart-sheet.spec.tsx`
 
 ### Frontend Implementation for User Story 2
 
-- [ ] T018 [US2] Create `CartContext` and `CartProvider` with `localStorage` (`pirafood:cart`) minimal persistence and derived state calculations (`totalItems`, `subtotalInCents`) in `pirafood-web/src/features/cart/cart-context.tsx`
-- [ ] T019 [US2] Create custom hook `useCart` exposing items, addition, derived totals, and cart state in `pirafood-web/src/features/cart/use-cart.ts`
-- [ ] T020 [US2] Create `CartItemRow` component displaying product name, unit price, quantity, and item subtotal in `pirafood-web/src/features/cart/cart-item-row.tsx`
-- [ ] T021 [US2] Create `CartSheet` / view component displaying item list, total items count, subtotal in BRL, and empty state in `pirafood-web/src/features/cart/cart-sheet.tsx`
-- [ ] T022 [US2] Integrate `CartProvider` into global providers or public layout in `pirafood-web/src/app/providers.tsx`
-- [ ] T023 [US2] Integrate "Adicionar ao carrinho" button and floating/header Cart trigger in `pirafood-web/src/pages/public/public-catalog-page.tsx`
+- [x] T018 [US2] Create `CartContext` and `CartProvider` with `localStorage` (`pirafood:cart`) minimal persistence and derived state calculations (`totalItems`, `subtotalInCents`) in `pirafood-web/src/features/cart/cart-context.tsx`
+- [x] T019 [US2] Create custom hook `useCart` exposing items, addition, derived totals, and cart state in `pirafood-web/src/features/cart/use-cart.ts`
+- [x] T020 [US2] Create `CartItemRow` component displaying product name, unit price, quantity, and item subtotal in `pirafood-web/src/features/cart/cart-item-row.tsx`
+- [x] T021 [US2] Create `CartSheet` / view component displaying item list, total items count, subtotal in BRL, and empty state in `pirafood-web/src/features/cart/cart-sheet.tsx`
+- [x] T022 [US2] Integrate `CartProvider` into global providers or public layout in `pirafood-web/src/app/providers.tsx`
+- [x] T023 [US2] Integrate "Adicionar ao carrinho" button and floating/header Cart trigger in `pirafood-web/src/pages/public/public-catalog-page.tsx`
 
 **Checkpoint**: User Stories 1 AND 2 work independently and seamlessly together
 
@@ -94,14 +94,14 @@
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T024 [P] [US3] Add unit tests for quantity increment, decrement disabled at 1, explicit removal, and clear cart in `pirafood-web/src/features/cart/use-cart.spec.ts`
-- [ ] T025 [P] [US3] Add component tests for quantity controls (+, - disabled at 1), explicit removal button, and clear cart button in `pirafood-web/src/features/cart/cart-sheet.spec.tsx`
+- [x] T024 [P] [US3] Add unit tests for quantity increment, decrement disabled at 1, explicit removal, and clear cart in `pirafood-web/src/features/cart/use-cart.spec.tsx`
+- [x] T025 [P] [US3] Add component tests for quantity controls (+, - disabled at 1), explicit removal button, and clear cart button in `pirafood-web/src/features/cart/cart-sheet.spec.tsx`
 
 ### Frontend Implementation for User Story 3
 
-- [ ] T026 [US3] Implement `updateQuantity`, `removeItem`, and `clearCart` actions in `pirafood-web/src/features/cart/cart-context.tsx`
-- [ ] T027 [US3] Connect increment, decrement (disabled when `quantity === 1`), and explicit remove controls in `pirafood-web/src/features/cart/cart-item-row.tsx`
-- [ ] T028 [US3] Add "Esvaziar carrinho" action and confirmation in `pirafood-web/src/features/cart/cart-sheet.tsx`
+- [x] T026 [US3] Implement `updateQuantity`, `removeItem`, and `clearCart` actions in `pirafood-web/src/features/cart/cart-context.tsx`
+- [x] T027 [US3] Connect increment, decrement (disabled when `quantity === 1`), and explicit remove controls in `pirafood-web/src/features/cart/cart-item-row.tsx`
+- [x] T028 [US3] Add "Esvaziar carrinho" action and confirmation in `pirafood-web/src/features/cart/cart-sheet.tsx`
 
 **Checkpoint**: User Stories 1, 2, and 3 work independently and seamlessly together
 
@@ -115,13 +115,13 @@
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T029 [P] [US4] Add unit tests in `use-cart.spec.ts` for establishment conflict detection and explicit replacement flow in `pirafood-web/src/features/cart/use-cart.spec.ts`
-- [ ] T030 [P] [US4] Add component spec for `CartConflictDialog` in `pirafood-web/src/features/cart/cart-conflict-dialog.spec.tsx`
+- [x] T029 [P] [US4] Add unit tests in `use-cart.spec.tsx` for establishment conflict detection and explicit replacement flow in `pirafood-web/src/features/cart/use-cart.spec.tsx`
+- [x] T030 [P] [US4] Add component spec for `CartConflictDialog` in `pirafood-web/src/features/cart/cart-conflict-dialog.spec.tsx`
 
 ### Frontend Implementation for User Story 4
 
-- [ ] T031 [US4] Create `CartConflictDialog` component informing about the other establishment and offering Cancel vs Replace actions in `pirafood-web/src/features/cart/cart-conflict-dialog.tsx`
-- [ ] T032 [US4] Integrate conflict detection and `CartConflictDialog` handling into `pirafood-web/src/features/cart/cart-context.tsx` and `public-catalog-page.tsx`
+- [x] T031 [US4] Create `CartConflictDialog` component informing about the other establishment and offering Cancel vs Replace actions in `pirafood-web/src/features/cart/cart-conflict-dialog.tsx`
+- [x] T032 [US4] Integrate conflict detection and `CartConflictDialog` handling into `pirafood-web/src/features/cart/cart-context.tsx` and `public-catalog-page.tsx`
 
 **Checkpoint**: Single-establishment constraint enforced safely and reliably
 
@@ -135,14 +135,14 @@
 
 ### Tests for Reconciliation ⚠️
 
-- [ ] T033 [P] Add unit tests for availability reconciliation, price update, and reversible reactivation in `pirafood-web/src/features/cart/use-cart.spec.ts`
-- [ ] T034 [P] Add component tests for "Indisponível" badge, excluded subtotal notice, and disabled quantity buttons in `pirafood-web/src/features/cart/cart-sheet.spec.tsx`
+- [x] T033 [P] Add unit tests for availability reconciliation, price update, and reversible reactivation in `pirafood-web/src/features/cart/use-cart.spec.tsx`
+- [x] T034 [P] Add component tests for "Indisponível" badge, excluded subtotal notice, and disabled quantity buttons in `pirafood-web/src/features/cart/cart-sheet.spec.tsx`
 
 ### Frontend Implementation for Reconciliation
 
-- [ ] T035 Implement in-memory reconciliation logic in `pirafood-web/src/features/cart/cart-context.tsx` that: (1) compares persisted productIds against active PublicProduct[] returned from backend, (2) marks absent items as isUnavailable: true, (3) restores isUnavailable: false when items reappear, (4) updates reference priceInCents for active items, and (5) recalculates derived totalItems and subtotalInCents
-- [ ] T036 Trigger automatic reconciliation in `pirafood-web/src/pages/public/public-catalog-page.tsx` whenever the active public catalog query for the cart's establishment successfully resolves
-- [ ] T037 Render "Indisponível" badge and exclude unavailable items from derived `subtotalInCents` and `totalItems` in `pirafood-web/src/features/cart/cart-item-row.tsx` and `cart-sheet.tsx`
+- [x] T035 Implement in-memory reconciliation logic in `pirafood-web/src/features/cart/cart-context.tsx` that: (1) compares persisted productIds against active PublicProduct[] returned from backend, (2) marks absent items as isUnavailable: true, (3) restores isUnavailable: false when items reappear, (4) updates reference priceInCents for active items, and (5) recalculates derived totalItems and subtotalInCents
+- [x] T036 Trigger automatic reconciliation in `pirafood-web/src/pages/public/public-catalog-page.tsx` whenever the active public catalog query for the cart's establishment successfully resolves
+- [x] T037 Render "Indisponível" badge and exclude unavailable items from derived `subtotalInCents` and `totalItems` in `pirafood-web/src/features/cart/cart-item-row.tsx` and `cart-sheet.tsx`
 
 ---
 
@@ -150,9 +150,9 @@
 
 **Purpose**: Keyboard accessibility, focus management, visible focus indicators, and end-to-end quickstart validation
 
-- [ ] T038 [P] Verify and refine keyboard navigation, visible focus indicators, and non-color-only status badges in `pirafood-web/src/features/cart/cart-sheet.tsx`, `cart-item-row.tsx`, `cart-conflict-dialog.tsx`, and `public-catalog-page.tsx`
-- [ ] T039 Run end-to-end validation scenarios from `specs/005-shopping-cart/quickstart.md`
-- [ ] T040 [P] Execute project-wide Quality Gate (`npm run lint`, `npm run format:check`, `npm run build`, `npm run test`) across monorepo
+- [x] T038 [P] Verify and refine keyboard navigation, visible focus indicators, and non-color-only status badges in `pirafood-web/src/features/cart/cart-sheet.tsx`, `cart-item-row.tsx`, `cart-conflict-dialog.tsx`, and `public-catalog-page.tsx`
+- [x] T039 Run end-to-end validation scenarios from `specs/005-shopping-cart/quickstart.md`
+- [x] T040 [P] Execute project-wide Quality Gate (`npm run lint`, `npm run format:check`, `npm run build`, `npm run test`) across monorepo
 
 ---
 

@@ -105,6 +105,43 @@ describe('ProductsService', () => {
     });
   });
 
+  it('lists public products for establishment filtering only active ones', async () => {
+    const findUnique = jest.fn().mockResolvedValue({ id: '550e8400-e29b-41d4-a716-446655440000' });
+    const findMany = jest.fn().mockResolvedValue([mockProduct]);
+    const prisma = {
+      establishment: { findUnique },
+      product: { findMany },
+    } as unknown as PrismaService;
+    const service = new ProductsService(prisma);
+
+    const result = await service.listPublicForEstablishment('550e8400-e29b-41d4-a716-446655440000');
+    expect(result).toEqual([
+      {
+        id: '550e8400-e29b-41d4-a716-446655440001',
+        name: 'X-Burguer',
+        description: 'Hamburguer artesanal',
+        priceInCents: 2500,
+      },
+    ]);
+    expect(findMany).toHaveBeenCalledWith({
+      where: { establishmentId: '550e8400-e29b-41d4-a716-446655440000', isActive: true },
+      orderBy: { createdAt: 'asc' },
+    });
+  });
+
+  it('throws NotFoundException when establishment does not exist on public listing', async () => {
+    const findUnique = jest.fn().mockResolvedValue(null);
+    const prisma = {
+      establishment: { findUnique },
+      product: { findMany: jest.fn() },
+    } as unknown as PrismaService;
+    const service = new ProductsService(prisma);
+
+    await expect(
+      service.listPublicForEstablishment('550e8400-e29b-41d4-a716-446655440000'),
+    ).rejects.toThrow(new NotFoundException('Establishment not found.'));
+  });
+
   it('gets product by id and establishmentId', async () => {
     const findFirst = jest.fn().mockResolvedValue(mockProduct);
     const prisma = { product: { findFirst } } as unknown as PrismaService;

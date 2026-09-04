@@ -1,4 +1,9 @@
-import type { CreateProductRequest, Product, UpdateProductRequest } from '@pirafood/contracts';
+import type {
+  CreateProductRequest,
+  Product,
+  PublicProduct,
+  UpdateProductRequest,
+} from '@pirafood/contracts';
 import { getApiBaseUrl } from '@/config/environment';
 
 async function parseErrorMessage(response: Response): Promise<string> {
@@ -8,6 +13,19 @@ async function parseErrorMessage(response: Response): Promise<string> {
   } catch {
     return 'Ocorreu um erro inesperado.';
   }
+}
+
+export async function listPublicProducts(
+  establishmentId: string,
+  apiBaseUrl = getApiBaseUrl(),
+): Promise<PublicProduct[]> {
+  const response = await fetch(`${apiBaseUrl}/public/establishments/${establishmentId}/products`);
+
+  if (!response.ok) {
+    throw new Error(await parseErrorMessage(response));
+  }
+
+  return (await response.json()) as PublicProduct[];
 }
 
 export async function createProduct(

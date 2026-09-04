@@ -1,13 +1,29 @@
 import { Body, Controller, Get, HttpCode, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import type { Product } from '@pirafood/contracts';
+import type { Product, PublicProduct } from '@pirafood/contracts';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { OriginGuard } from '../auth/origin-guard';
 import { EstablishmentAccessGuard } from '../establishments/establishment-access.guard';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-import { ErrorResponseDto, ProductDto } from './products.swagger';
+import { ErrorResponseDto, ProductDto, PublicProductDto } from './products.swagger';
 import { ProductsService } from './products.service';
+
+@ApiTags('Public Catalog')
+@Controller('public/establishments/:establishmentId/products')
+export class PublicProductsController {
+  constructor(private readonly productsService: ProductsService) {}
+
+  @Get()
+  @ApiOperation({
+    summary: 'Consulta publica dos produtos disponiveis (ativos) de um estabelecimento',
+  })
+  @ApiResponse({ status: 200, type: [PublicProductDto] })
+  @ApiResponse({ status: 404, type: ErrorResponseDto })
+  async listPublic(@Param('establishmentId') establishmentId: string): Promise<PublicProduct[]> {
+    return this.productsService.listPublicForEstablishment(establishmentId);
+  }
+}
 
 @ApiTags('Products')
 @Controller('establishments/:establishmentId/products')
