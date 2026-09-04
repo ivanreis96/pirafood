@@ -294,4 +294,69 @@ describe('Products integration', () => {
       });
     });
   });
+
+  describe('Public Catalog: GET /public/establishments/:establishmentId/products', () => {
+    let cookie = '';
+    let establishmentId = '';
+
+    beforeAll(async () => {
+      const session = await registerAndLogin('prod-public');
+      cookie = session.cookie;
+      establishmentId = await createEstablishment(cookie, 'Restaurante Publico');
+
+      // Create active product
+      const activeRes = await request(app.getHttpServer())
+        .post(`/establishments/${establishmentId}/products`)
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Cookie', cookie)
+        .send({ name: 'Pizza Margherita', description: 'Queijo e manjericão', priceInCents: 4500 })
+        .expect(201);
+      createdProductIds.push(activeRes.body.id as string);
+
+      // Create inactive product
+      const inactiveRes = await request(app.getHttpServer())
+        .post(`/establishments/${establishmentId}/products`)
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Cookie', cookie)
+        .send({ name: 'Pizza Fora de Linha', priceInCents: 5000 })
+        .expect(201);
+      createdProductIds.push(inactiveRes.body.id as string);
+
+      await request(app.getHttpServer())
+        .patch(`/establishments/${establishmentId}/products/${inactiveRes.body.id}/deactivate`)
+        .set('Origin', TRUSTED_ORIGIN)
+        .set('Cookie', cookie)
+        .expect(200);
+    });
+
+    it('returns only active products without authentication and excludes internal metadata', async () => {
+      const response = await request(app.getHttpServer())
+        .get(`/public/establishments/${establishmentId}/products`)
+        .expect(200);
+
+      expect(response.body).toHaveLength(1);
+      expect(response.body[0]).toEqual({
+        id: expect.any(String),
+        name: 'Pizza Margherita',
+        description: 'Queijo e manjericão',
+        priceInCents: 4500,
+      });
+      expect(response.body[0].isActive).toBeUndefined();
+      expect(response.body[0].createdAt).toBeUndefined();
+      expect(response.body[0].establishmentId).toBeUndefined();
+    });
+
+    it('returns 404 Establishment not found for nonexistent establishment', async () => {
+      const nonexistentEstId = '550e8400-e29b-41d4-a716-446655440888';
+      const response = await request(app.getHttpServer())
+        .get(`/public/establishments/${nonexistentEstId}/products`)
+        .expect(404);
+
+      expect(response.body).toEqual({
+        statusCode: 404,
+        error: 'Not Found',
+        message: 'Establishment not found.',
+      });
+    });
+  });
 });

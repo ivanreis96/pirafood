@@ -1,7 +1,7 @@
-import { ProductsController } from './products.controller';
+import { ProductsController, PublicProductsController } from './products.controller';
 import type { ProductsService } from './products.service';
 
-describe('ProductsController', () => {
+describe('ProductsController and PublicProductsController', () => {
   const mockProduct = {
     id: '550e8400-e29b-41d4-a716-446655440001',
     establishmentId: '550e8400-e29b-41d4-a716-446655440000',
@@ -12,6 +12,31 @@ describe('ProductsController', () => {
     createdAt: '2026-09-01T12:00:00.000Z',
     updatedAt: '2026-09-01T12:00:00.000Z',
   };
+
+  it('delegates public listing to ProductsService.listPublicForEstablishment', async () => {
+    const listPublicForEstablishment = jest.fn().mockResolvedValue([
+      {
+        id: '550e8400-e29b-41d4-a716-446655440001',
+        name: 'X-Burguer',
+        description: 'Hamburguer artesanal',
+        priceInCents: 2500,
+      },
+    ]);
+    const service = { listPublicForEstablishment } as unknown as ProductsService;
+    const controller = new PublicProductsController(service);
+
+    const result = await controller.listPublic('550e8400-e29b-41d4-a716-446655440000');
+
+    expect(result).toEqual([
+      {
+        id: '550e8400-e29b-41d4-a716-446655440001',
+        name: 'X-Burguer',
+        description: 'Hamburguer artesanal',
+        priceInCents: 2500,
+      },
+    ]);
+    expect(listPublicForEstablishment).toHaveBeenCalledWith('550e8400-e29b-41d4-a716-446655440000');
+  });
 
   it('delegates creation to ProductsService', async () => {
     const create = jest.fn().mockResolvedValue(mockProduct);

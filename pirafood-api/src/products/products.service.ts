@@ -1,10 +1,11 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import type { Product } from '@pirafood/contracts';
+import type { Product, PublicProduct } from '@pirafood/contracts';
 import { PrismaService } from '../prisma.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 
 const PRODUCT_NOT_FOUND_MESSAGE = 'Product not found.';
+const ESTABLISHMENT_NOT_FOUND_MESSAGE = 'Establishment not found.';
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 interface PersistedProduct {
@@ -70,6 +71,36 @@ export class ProductsService {
     });
 
     return products.map(toContract);
+  }
+
+  async listPublicForEstablishment(establishmentId: string): Promise<PublicProduct[]> {
+    if (!UUID_PATTERN.test(establishmentId)) {
+      throw new NotFoundException(ESTABLISHMENT_NOT_FOUND_MESSAGE);
+    }
+
+    const establishment = await this.prisma.establishment.findUnique({
+      where: { id: establishmentId },
+      select: { id: true },
+    });
+
+    if (!establishment) {
+      throw new NotFoundException(ESTABLISHMENT_NOT_FOUND_MESSAGE);
+    }
+
+    const products = await this.prisma.product.findMany({
+      where: {
+        establishmentId,
+        isActive: true,
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    return products.map((product) => ({
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      priceInCents: product.priceInCents,
+    }));
   }
 
   async getByIdForEstablishment(id: string, establishmentId: string): Promise<Product> {

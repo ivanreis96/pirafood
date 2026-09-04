@@ -1,5 +1,19 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import type { Product } from '@pirafood/contracts';
+import type { Product, PublicProduct } from '@pirafood/contracts';
+
+export class PublicProductDto implements PublicProduct {
+  @ApiProperty({ format: 'uuid' })
+  id!: string;
+
+  @ApiProperty()
+  name!: string;
+
+  @ApiPropertyOptional({ nullable: true })
+  description!: string | null;
+
+  @ApiProperty({ minimum: 1 })
+  priceInCents!: number;
+}
 
 export class ProductDto implements Product {
   @ApiProperty({ format: 'uuid' })

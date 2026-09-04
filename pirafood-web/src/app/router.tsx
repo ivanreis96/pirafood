@@ -6,12 +6,14 @@ import { LoginPage } from '../pages/auth/login-page';
 import { AccountPage } from '../pages/account/account-page';
 import { EstablishmentPage } from '../pages/establishments/establishment-page';
 import { ProductsPage } from '../pages/products/products-page';
+import { PublicCatalogPage } from '../pages/public/public-catalog-page';
 import { ProtectedRoute } from '../features/auth/protected-route';
 
 const router = createBrowserRouter([
   { path: '/', element: <FoundationPage /> },
   { path: '/register', element: <RegisterPage /> },
   { path: '/login', element: <LoginPage /> },
+  { path: '/e/:establishmentId', element: <PublicCatalogPage /> },
   {
     path: '/account',
     element: (
